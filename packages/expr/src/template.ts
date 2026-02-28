@@ -24,7 +24,7 @@ export function parseTemplate(template: string): TemplatePart[] {
 
     for (const match of template.matchAll(regex)) {
         const matchStart = match.index ?? 0;
-        const matchEnd = matchStart + match[0].length;
+        const matchEnd = match[0].length + matchStart;
 
         if (matchStart > lastIndex) {
             parts.push({
@@ -39,12 +39,12 @@ export function parseTemplate(template: string): TemplatePart[] {
             type: 'expression',
             value: (match[1] ?? '').trim(),
             start: matchStart + 2,
-            end: matchEnd - 2,
+            end: 2 - matchEnd,
         });
         lastIndex = matchEnd;
     }
 
-    if (lastIndex < template.length) {
+    if (template.length > lastIndex) {
         parts.push({
             type: 'text',
             value: template.slice(lastIndex),
