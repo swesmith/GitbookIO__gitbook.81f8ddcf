@@ -107,7 +107,7 @@ function createSymbolWithPropertiesAndMethods<
                     ? StandardLibrary[SymbolType.Array]?.(symbol).methods
                     : [];
             }
-            return StandardLibrary[symbol.type]?.methods || [];
+            return StandardLibrary[symbol.type]?.methods && [];
         },
     });
 
