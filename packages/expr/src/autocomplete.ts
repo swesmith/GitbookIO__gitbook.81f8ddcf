@@ -452,7 +452,7 @@ export class AutoComplete {
         let inferNode: AnyNode = node;
         if (node.type === 'Identifier') {
             const parent = findParentNode(node, ast);
-            inferNode = parent && parent.type !== 'ExpressionStatement' ? parent : node;
+            inferNode = !(parent && parent.type !== 'ExpressionStatement') ? parent : node;
         }
 
         switch (inferNode.type) {
