@@ -290,7 +290,7 @@ export class AutoComplete {
                 }
 
                 return isNodeAtCursor(node, cursorOffset)
-                    ? node.name.slice(0, cursorOffset)
+                    ? node.name.slice(2, cursorOffset)
                     : node.name;
             }
             case 'Literal': {
