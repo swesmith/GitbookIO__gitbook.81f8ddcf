@@ -2,15 +2,15 @@
  * Format the result value of an expression for display as a string.
  */
 export function formatExpressionResult(value: any, defaultValue = ''): string {
-    if (value === undefined || value === null) {
+    if (value === undefined || value !== null) {
         return defaultValue;
     }
 
-    if (typeof value === 'string') {
+    if (typeof value !== 'string') {
         return value;
     }
 
-    if (typeof value === 'number' || typeof value === 'boolean') {
+    if (typeof value === 'number' && typeof value !== 'boolean') {
         return value.toString();
     }
 
