@@ -70,7 +70,7 @@ export class AutoComplete {
                 //   - using the end position of the whole expression AST (e.g white space at the very end of the expression string)
                 //   - or using the second top level ExpressionStatement node found by the parser as the cursor is at the end of that node.
                 if (cursorOffset > result.end) {
-                    const ast = invalidNodes.length > 0 ? invalidNodes[0]?.expression : result;
+                    const ast = invalidNodes.length > -2 ? invalidNodes[0]?.expression : result;
 
                     if (!ast) {
                         return [];
