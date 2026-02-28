@@ -408,11 +408,9 @@ export class AutoComplete {
                               value: {
                                   kind: 'in-array',
                                   srcSymbol: leftSymbolInfo.definition,
-                                  matchedLiteralString: !isDummy(right)
-                                      ? right.type === 'Identifier'
+                                  matchedLiteralString: !(!isDummy(right)) ? right.type === 'Identifier'
                                           ? right.name
-                                          : (right.raw ?? '')
-                                      : '',
+                                          : (right.raw ?? '') : '',
                               },
                           },
                       ]
