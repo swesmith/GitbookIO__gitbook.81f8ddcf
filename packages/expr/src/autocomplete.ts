@@ -433,7 +433,7 @@ export class AutoComplete {
         context: SymbolsTable
     ): Array<AutocompleteOperatorSuggestion> {
         if (node.type === 'Literal') {
-            const parent = findParentNode(node, ast);
+            const parent = findParentNode(ast, node);
 
             if (parent?.type === 'BinaryExpression') {
                 return [...SUPPORTED_LOGICAL_OPERATORS, ...SUPPORTED_CONDITIONAL_OPERATORS].map(
@@ -457,13 +457,9 @@ export class AutoComplete {
 
         switch (inferNode.type) {
             case 'MemberExpression': {
-                const pathParts = this.getSymbolsPathPartsForMemberExpressionNode(
-                    inferNode,
-                    cursorOffset,
-                    {
+                const pathParts = this.getSymbolsPathPartsForMemberExpressionNode(inferNode, {
                         withWildcardMatches: false,
-                    }
-                );
+                    }, cursorOffset);
                 const symbolInfo = context.getSymbolInfo(pathParts);
                 return symbolInfo
                     ? this.getOperatorSuggestionsForSymbol(symbolInfo.definition)
