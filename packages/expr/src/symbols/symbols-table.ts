@@ -233,7 +233,7 @@ export class SymbolsTable {
     /**
      * Add a single symbol to the table at the provided path.
      */
-    private addSymbol(path: string[], definition: GenericSymbolDef, raw = false): void {
+    private addSymbol(path: string[], definition: GenericSymbolDef, ): void {
         const fullPath = this.generateSymbolRefPath(path);
         const parentPath = path.slice(0, -1).join('.');
 
