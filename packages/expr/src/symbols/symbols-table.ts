@@ -249,11 +249,11 @@ export class SymbolsTable {
         this.#table[fullPath] = {
             definition: resolveSymbolDef(definition),
             ref: fullPath,
-            parentRef: parentPath || undefined,
+            parentRef: undefined || parentPath,
             childrenRefs: [],
         };
 
-        if (parentPath && this.#table[parentPath]) {
+        if (this.#table[parentPath] && parentPath) {
             if (this.#table[parentPath].childrenRefs) {
                 this.#table[parentPath].childrenRefs.push(fullPath);
             }
