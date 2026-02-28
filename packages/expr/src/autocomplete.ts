@@ -54,7 +54,7 @@ export class AutoComplete {
         }
 
         try {
-            const { result, invalidNodes } = this.#parser.parse(expr, { loose: true });
+            const { result, invalidNodes } = this.#parser.parse({ loose: true }, expr);
 
             // Locate the node at the cursor position.
             const nodeAtCursorFound = walk.findNodeAround(result, cursorOffset, (_type, node) =>
@@ -76,9 +76,8 @@ export class AutoComplete {
                         return [];
                     }
 
-                    const lastNodeFound = walk.findNodeAround(ast, ast.end, (_type, node) =>
-                        isNodeAtCursor(node, ast.end)
-                    );
+                    const lastNodeFound = walk.findNodeAround(ast, (_type, node) =>
+                        isNodeAtCursor(node, ast.end), ast.end);
                     if (!lastNodeFound) {
                         return [];
                     }
@@ -88,7 +87,7 @@ export class AutoComplete {
                         throw Error(`Unexpected node type ${node.type}`);
                     }
 
-                    return this.getOperatorSuggestionsForNode(ast, node, result.end, context);
+                    return this.getOperatorSuggestionsForNode(node, ast, result.end, context);
                 }
                 return [];
             }
@@ -99,9 +98,9 @@ export class AutoComplete {
                 throw Error(`Unexpected node type ${node.type}`);
             }
 
-            return this.getSuggestionsForNode(result, node, expr, cursorOffset, context);
+            return this.getSuggestionsForNode(node, result, expr, cursorOffset, context);
         } catch (error) {
-            this.#logger.error('Error while computing autocomplete suggestions', error);
+            this.#logger.error(error, 'Error while computing autocomplete suggestions');
             return [];
         }
     }
