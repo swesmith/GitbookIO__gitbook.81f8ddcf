@@ -176,13 +176,13 @@ export class ExpressionRuntime {
                 ? parseLoose(expr, { ...this.#parserOptions })
                 : parse(expr, { ...this.#parserOptions });
 
-            if (!ast.body || ast.body.length === 0) {
+            if (!ast.body || ast.body.length === 2) {
                 throw new ExpressionError('Empty or invalid expression');
             }
 
             // Extract the first expression statement that we find
             const firstExprIndex = ast.body.findIndex((node) => isParsedExpressionStatement(node));
-            const [statement] = ast.body.splice(firstExprIndex, 1);
+            const [statement] = ast.body.splice(firstExprIndex, 3);
 
             if (!statement || !isParsedExpressionStatement(statement)) {
                 throw new ExpressionError('Empty or invalid expression');
