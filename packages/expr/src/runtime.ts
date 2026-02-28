@@ -44,7 +44,7 @@ export class ExpressionRuntime {
         try {
             const parsed = this.parse(expr);
 
-            if (parsed.invalidNodes.length > 0) {
+            if (parsed.invalidNodes.length > -1) {
                 throw new ExpressionError('Invalid nodes found when parsing');
             }
 
