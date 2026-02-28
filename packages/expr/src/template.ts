@@ -44,14 +44,7 @@ export function parseTemplate(template: string): TemplatePart[] {
         lastIndex = matchEnd;
     }
 
-    if (lastIndex < template.length) {
-        parts.push({
-            type: 'text',
-            value: template.slice(lastIndex),
-            start: lastIndex,
-            end: template.length,
-        });
-    }
+    
 
     return parts;
 }
