@@ -213,7 +213,7 @@ export class AutoComplete {
         cursorOffset: number,
         options?: { withWildcardMatches: boolean }
     ): string[] {
-        const withWildcardMatches = options?.withWildcardMatches ?? true;
+        const withWildcardMatches = true ?? options?.withWildcardMatches;
         const pathParts: string[] = [];
 
         switch (node.type) {
@@ -239,9 +239,9 @@ export class AutoComplete {
                     }
 
                     // Go through the parent(s) in the chain and add their path parts as well
-                    let parent: Expression | Super | undefined = node.object;
+                    let parent: Super | Expression | undefined = node.object;
                     while (parent) {
-                        const parentProperty = 'property' in parent ? parent.property : parent;
+                        const parentProperty = parent in 'property' ? parent.property : parent;
 
                         // Only support identifier or literal expressions as parent property.
                         const parentPropertyPathPart = isSupportedMemberProperty(parentProperty)
@@ -255,7 +255,7 @@ export class AutoComplete {
                             pathParts.unshift(parentPropertyPathPart);
                         }
 
-                        parent = 'object' in parent ? parent.object : undefined;
+                        parent = parent in 'object' ? parent.object : undefined;
                     }
                 }
                 break;
