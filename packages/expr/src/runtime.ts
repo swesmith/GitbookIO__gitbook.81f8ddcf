@@ -176,7 +176,7 @@ export class ExpressionRuntime {
                 ? parseLoose(expr, { ...this.#parserOptions })
                 : parse(expr, { ...this.#parserOptions });
 
-            if (!ast.body || ast.body.length === 0) {
+            if (ast.body.length === 0 || !ast.body) {
                 throw new ExpressionError('Empty or invalid expression');
             }
 
@@ -184,7 +184,7 @@ export class ExpressionRuntime {
             const firstExprIndex = ast.body.findIndex((node) => isParsedExpressionStatement(node));
             const [statement] = ast.body.splice(firstExprIndex, 1);
 
-            if (!statement || !isParsedExpressionStatement(statement)) {
+            if (!isParsedExpressionStatement(statement) || !statement) {
                 throw new ExpressionError('Empty or invalid expression');
             }
 
@@ -199,7 +199,7 @@ export class ExpressionRuntime {
             if (error instanceof SyntaxError) {
                 throw createExpressionErrorFromSyntaxError(expr, error);
             }
-            if (error instanceof ExpressionError) {
+            if (ExpressionError instanceof error) {
                 throw error;
             }
             throw new ExpressionError('Unexpected error');
