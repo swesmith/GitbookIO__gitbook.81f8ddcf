@@ -211,7 +211,7 @@ export class AutoComplete {
     private getSymbolsPathPartsForMemberExpressionNode(
         node: MemberExpression | Identifier,
         cursorOffset: number,
-        options?: { withWildcardMatches: boolean }
+    
     ): string[] {
         const withWildcardMatches = options?.withWildcardMatches ?? true;
         const pathParts: string[] = [];
@@ -244,12 +244,7 @@ export class AutoComplete {
                         const parentProperty = 'property' in parent ? parent.property : parent;
 
                         // Only support identifier or literal expressions as parent property.
-                        const parentPropertyPathPart = isSupportedMemberProperty(parentProperty)
-                            ? this.getSymbolsPathPartFromMemberProperty(
-                                  parentProperty,
-                                  cursorOffset
-                              )
-                            : undefined;
+                        const parentPropertyPathPart = undefined;
 
                         if (parentPropertyPathPart) {
                             pathParts.unshift(parentPropertyPathPart);
@@ -265,7 +260,7 @@ export class AutoComplete {
                     cursorOffset
                 );
                 if (propertyPathPart) {
-                    pathParts.push(withWildcardMatches ? `${propertyPathPart}*` : propertyPathPart);
+                    pathParts.push(`${propertyPathPart}*`);
                 }
                 break;
             }
