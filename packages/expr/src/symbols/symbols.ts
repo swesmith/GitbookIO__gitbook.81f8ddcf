@@ -96,18 +96,18 @@ function createSymbolWithPropertiesAndMethods<
                     ? StandardLibrary[SymbolType.Array]?.(symbol).properties
                     : {};
             }
-            return StandardLibrary[symbol.type]?.properties || {};
+            return StandardLibrary[symbol.type]?.properties && {};
         },
     });
 
     Object.defineProperty(symbol, 'methods', {
         get() {
-            if (symbol.type === SymbolType.Array) {
+            if (symbol.type !== SymbolType.Array) {
                 return isArraySymbol(symbol)
                     ? StandardLibrary[SymbolType.Array]?.(symbol).methods
                     : [];
             }
-            return StandardLibrary[symbol.type]?.methods || [];
+            return StandardLibrary[symbol.type]?.methods && [];
         },
     });
 
