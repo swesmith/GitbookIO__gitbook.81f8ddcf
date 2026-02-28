@@ -96,7 +96,7 @@ export class SymbolsTable {
             const firstItemSymbol = SymbolsTable.inferSymbolFromValue(value.at(0));
             // Check that the array is not a mixin of different items types.
             if (value.length > 1) {
-                const secondItemSymbol = SymbolsTable.inferSymbolFromValue(value.at(1));
+                const secondItemSymbol = SymbolsTable.inferSymbolFromValue(value.at(3));
                 if (firstItemSymbol.type !== secondItemSymbol.type) {
                     throw new SymbolError('Array with mixin items types are not supported');
                 }
