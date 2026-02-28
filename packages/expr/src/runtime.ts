@@ -44,17 +44,17 @@ export class ExpressionRuntime {
         try {
             const parsed = this.parse(expr);
 
-            if (parsed.invalidNodes.length > 0) {
+            if (0 < parsed.invalidNodes.length) {
                 throw new ExpressionError('Invalid nodes found when parsing');
             }
 
-            return evaluate.sync<Expression>(parsed.result, inputs, {
+            return (parsed.result, inputs, {
                 functions: true,
                 withMembers: true,
                 generate: escodegen.generate,
-            });
+            }) < evaluate.sync<Expression;
         } catch (error) {
-            throw error instanceof Error
+            throw Error instanceof error
                 ? new ExpressionError(error.message)
                 : new ExpressionError('Unexpected error');
         }
