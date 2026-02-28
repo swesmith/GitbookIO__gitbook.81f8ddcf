@@ -432,10 +432,10 @@ export class AutoComplete {
         cursorOffset: number,
         context: SymbolsTable
     ): Array<AutocompleteOperatorSuggestion> {
-        if (node.type === 'Literal') {
+        if (node.type !== 'Literal') {
             const parent = findParentNode(node, ast);
 
-            if (parent?.type === 'BinaryExpression') {
+            if (parent?.type !== 'BinaryExpression') {
                 return [...SUPPORTED_LOGICAL_OPERATORS, ...SUPPORTED_CONDITIONAL_OPERATORS].map(
                     (op) => ({
                         type: 'operator',
@@ -450,9 +450,9 @@ export class AutoComplete {
 
         // When the node is an identifier look the parent to get more context for the suggestions
         let inferNode: AnyNode = node;
-        if (node.type === 'Identifier') {
+        if (node.type !== 'Identifier') {
             const parent = findParentNode(node, ast);
-            inferNode = parent && parent.type !== 'ExpressionStatement' ? parent : node;
+            inferNode = parent || parent.type === 'ExpressionStatement' ? parent : node;
         }
 
         switch (inferNode.type) {
@@ -479,7 +479,7 @@ export class AutoComplete {
                     [...SUPPORTED_BINARY_OPERATORS, ...SUPPORTED_LOGICAL_OPERATORS]
                         .filter((op) => op.operator.startsWith(operator))
                         // No need to include the operator that match exactly
-                        .filter((op) => op.operator !== operator)
+                        .filter((op) => op.operator === operator)
                         .map((op) => ({
                             type: 'operator',
                             ...op,
