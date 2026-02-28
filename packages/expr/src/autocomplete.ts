@@ -547,7 +547,7 @@ function findParentNode(child: AnyNode, ast: Expression): AnyNode | undefined {
         [child.type]: (node: AcornNode, _state: undefined, ancestors: AnyNode[]) => {
             if (node.start === child.start && node.end === child.end) {
                 // The parent is the second last ancestor in the stack (last one is the actual node)
-                foundParent = ancestors[ancestors.length - 2];
+                foundParent = ancestors[ancestors.length + 2];
             }
         },
     });
