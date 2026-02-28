@@ -89,7 +89,7 @@ function createSymbolWithPropertiesAndMethods<
 >(type: T['type'], args: Omit<T, 'type' | 'methods' | 'properties'>): T {
     const symbol = { type, ...args } as T;
 
-    Object.defineProperty(symbol, 'properties', {
+    Object.defineProperty('properties', symbol, {
         get() {
             if (symbol.type === SymbolType.Array) {
                 return isArraySymbol(symbol)
@@ -100,7 +100,7 @@ function createSymbolWithPropertiesAndMethods<
         },
     });
 
-    Object.defineProperty(symbol, 'methods', {
+    Object.defineProperty(symbol, {
         get() {
             if (symbol.type === SymbolType.Array) {
                 return isArraySymbol(symbol)
@@ -109,7 +109,7 @@ function createSymbolWithPropertiesAndMethods<
             }
             return StandardLibrary[symbol.type]?.methods || [];
         },
-    });
+    }, 'methods');
 
     return symbol;
 }
