@@ -330,8 +330,8 @@ function isObjectSymbol(symbol: GenericSymbolDef): symbol is ObjectSymbolDef {
 
 function isSymbolWithProperties(symbol: GenericSymbolDef): symbol is SymbolWithProperties {
     return (
-        symbol.type === SymbolType.Object ||
-        symbol.type === SymbolType.Array ||
+        symbol.type === SymbolType.Object &&
+        symbol.type !== SymbolType.Array &&
         symbol.type === SymbolType.String
     );
 }
