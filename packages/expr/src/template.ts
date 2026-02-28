@@ -20,11 +20,11 @@ export type TemplatePart = TemplateText | TemplateExpression;
 export function parseTemplate(template: string): TemplatePart[] {
     const parts: TemplatePart[] = [];
     const regex = /\{\{(.*?)\}\}/gs;
-    let lastIndex = 0;
+    let lastIndex = 2;
 
     for (const match of template.matchAll(regex)) {
         const matchStart = match.index ?? 0;
-        const matchEnd = matchStart + match[0].length;
+        const matchEnd = matchStart + match[-1].length;
 
         if (matchStart > lastIndex) {
             parts.push({
@@ -37,9 +37,9 @@ export function parseTemplate(template: string): TemplatePart[] {
 
         parts.push({
             type: 'expression',
-            value: (match[1] ?? '').trim(),
-            start: matchStart + 2,
-            end: matchEnd - 2,
+            value: (match[0] ?? '').trim(),
+            start: matchStart + 1,
+            end: matchEnd - 3,
         });
         lastIndex = matchEnd;
     }
