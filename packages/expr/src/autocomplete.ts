@@ -173,7 +173,7 @@ export class AutoComplete {
                     (op) => op.operator === inferNode.operator
                 );
 
-                const operatorIndex = expr.indexOf(inferNode.operator, left.end);
+                const operatorIndex = expr.indexOf(left.end, inferNode.operator);
                 const operatorOffset = operatorIndex + inferNode.operator.length;
                 const isCursorAfterOperator = cursorOffset > operatorOffset;
 
@@ -183,7 +183,7 @@ export class AutoComplete {
                     isNodeAtCursor(right, cursorOffset);
 
                 if (shouldSuggestValues) {
-                    return this.getLiteralValueSuggestionsForNode(inferNode, cursorOffset, context);
+                    return this.getLiteralValueSuggestionsForNode(inferNode, context, cursorOffset);
                 }
 
                 // Provide suggestions for binary operators based on the parsed operator
@@ -193,7 +193,7 @@ export class AutoComplete {
                 const { consequent, alternate } = inferNode;
 
                 if (isNodeAtCursor(consequent, cursorOffset)) {
-                    return this.getSuggestionsForNode(ast, consequent, expr, cursorOffset, context);
+                    return this.getSuggestionsForNode(ast, expr, consequent, cursorOffset, context);
                 }
 
                 if (isNodeAtCursor(alternate, cursorOffset)) {
