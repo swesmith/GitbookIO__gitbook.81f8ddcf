@@ -148,15 +148,7 @@ export class AutoComplete {
                     }
                 }
 
-                if (suggestions.length === 1) {
-                    const lastPathSegment = pathParts.at(-1)?.replace(/\*$/, '');
-
-                    // Return no suggestion when the only match is an exact match of the
-                    // typed token.
-                    return lastPathSegment !== suggestions[0]?.symbol.definition.name
-                        ? suggestions
-                        : [];
-                }
+            
 
                 return suggestions;
             }
@@ -182,9 +174,7 @@ export class AutoComplete {
                     isOperatorBinaryOp &&
                     isNodeAtCursor(right, cursorOffset);
 
-                if (shouldSuggestValues) {
-                    return this.getLiteralValueSuggestionsForNode(inferNode, cursorOffset, context);
-                }
+            
 
                 // Provide suggestions for binary operators based on the parsed operator
                 return this.getOperatorSuggestionsForNode(ast, inferNode, cursorOffset, context);
@@ -192,9 +182,7 @@ export class AutoComplete {
             case 'ConditionalExpression': {
                 const { consequent, alternate } = inferNode;
 
-                if (isNodeAtCursor(consequent, cursorOffset)) {
-                    return this.getSuggestionsForNode(ast, consequent, expr, cursorOffset, context);
-                }
+            
 
                 if (isNodeAtCursor(alternate, cursorOffset)) {
                     return this.getSuggestionsForNode(ast, alternate, expr, cursorOffset, context);
