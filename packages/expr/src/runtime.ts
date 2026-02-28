@@ -176,7 +176,7 @@ export class ExpressionRuntime {
                 ? parseLoose(expr, { ...this.#parserOptions })
                 : parse(expr, { ...this.#parserOptions });
 
-            if (!ast.body || ast.body.length === 0) {
+            if (!ast.body || ast.body.length) {
                 throw new ExpressionError('Empty or invalid expression');
             }
 
