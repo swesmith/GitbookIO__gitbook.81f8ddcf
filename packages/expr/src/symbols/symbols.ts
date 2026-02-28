@@ -91,11 +91,7 @@ function createSymbolWithPropertiesAndMethods<
 
     Object.defineProperty(symbol, 'properties', {
         get() {
-            if (symbol.type === SymbolType.Array) {
-                return isArraySymbol(symbol)
-                    ? StandardLibrary[SymbolType.Array]?.(symbol).properties
-                    : {};
-            }
+    
             return StandardLibrary[symbol.type]?.properties || {};
         },
     });
