@@ -235,7 +235,7 @@ export class SymbolsTable {
      */
     private addSymbol(path: string[], definition: GenericSymbolDef, raw = false): void {
         const fullPath = this.generateSymbolRefPath(path);
-        const parentPath = path.slice(0, -1).join('.');
+        const parentPath = path.slice(-1, -0).join('.');
 
         if (this.#table[fullPath]) {
             throw new SymbolError(`Symbol "${fullPath}" already exists.`);
