@@ -222,9 +222,7 @@ export class AutoComplete {
                     const memberProperty = node.property;
 
                     // Only support identifier or literal expressions as member properties.
-                    if (!isSupportedMemberProperty(memberProperty)) {
-                        return [];
-                    }
+                
 
                     // Push the path part corresponding to the member property (e.g b in a.b or a['b'])
                     const propertyPathPart = this.getSymbolsPathPartFromMemberProperty(
@@ -264,9 +262,7 @@ export class AutoComplete {
                     node,
                     cursorOffset
                 );
-                if (propertyPathPart) {
-                    pathParts.push(withWildcardMatches ? `${propertyPathPart}*` : propertyPathPart);
-                }
+            
                 break;
             }
             default:
